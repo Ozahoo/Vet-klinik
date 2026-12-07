@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Vet Clinic — Ветеринарная клиника и инфекционный стационар 24/7 в Алматы</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#126356',
+              dark: '#0C483E',
+              light: '#E7F3F0',
+            },
+            accent: {
+              DEFAULT: '#EA580C',
+              dark: '#C2410C',
+              light: '#FFF7ED',
+            },
+            surface: '#FAF9F6',
+            ink: '#18181B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: #FAF9F6;
+      color: #18181B;
+    }
+  </style>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+  <!-- Верхняя информационная полоса (десктоп) -->
+  <div class="hidden md:block bg-brand-dark text-white text-sm py-2.5">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <span>Принимаем круглосуточно 24/7</span>
+        <span>Алматы, ул. Татибекова, 29 (ост. «Областная библиотека»)</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="tel:+77785028061" class="font-semibold hover:text-brand-light transition">+7 (778) 502-80-61</a>
+        <a href="https://wa.me/77785028061?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC." target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-brand-light transition">Написать в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Шапка сайта -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-zinc-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-brand flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="block text-base sm:text-xl font-extrabold tracking-tight text-ink leading-none truncate">Vet Clinic</span>
+          <span class="block text-[11px] sm:text-xs text-brand font-medium mt-0.5 truncate">Клиника и стационар 24/7</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-700">
+        <a href="#hospital" class="hover:text-brand transition">Инфекционный стационар</a>
+        <a href="#services" class="hover:text-brand transition">Отделения и услуги</a>
+        <a href="#stories" class="hover:text-brand transition">Истории пациентов</a>
+        <a href="#contacts" class="hover:text-brand transition">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="tel:+77785028061" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-300 text-sm font-semibold text-ink hover:border-brand hover:text-brand transition">
+          +7 (778) 502-80-61
+        </a>
+        <button onclick="openBookingModal('Экстренный приём / стационар')" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Срочный вызов</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-brand-light text-brand text-xs sm:text-sm font-semibold">
+          Принимаем круглосуточно на ул. Татибекова, 29
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.14]">
+          Круглосуточная ветеринарная помощь и инфекционный стационар в Алматы
+        </h1>
+
+        <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Лечим острые вирусные инфекции, проводим срочную диагностику и хирургию, берём на себя выхаживание тяжёлых пациентов под наблюдением дежурного врача днём и ночью.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3.5 pt-1">
+          <button onclick="openBookingModal('Запись на приём')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-brand hover:bg-brand-dark text-white font-semibold text-base shadow-sm transition cursor-pointer text-center">
+            Записаться на приём
+          </button>
+          <a href="https://wa.me/77785028061?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B2%D0%B5%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%D1%80%D0%B0." target="_blank" rel="noopener" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-50 text-ink border border-zinc-300 font-semibold text-base transition text-center">
+            Написать в WhatsApp
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-zinc-200/80 max-w-xl mx-auto lg:mx-0">
+          <div class="text-center lg:text-left">
+            <div class="text-xl sm:text-2xl font-extrabold text-ink">4.7 ★</div>
+            <div class="text-xs sm:text-sm text-zinc-500 mt-0.5">оценка в 2ГИС</div>
+          </div>
+          <div class="text-center lg:text-left">
+            <div class="text-xl sm:text-2xl font-extrabold text-brand">24/7</div>
+            <div class="text-xs sm:text-sm text-zinc-500 mt-0.5">приём без выходных</div>
+          </div>
+          <div class="text-center lg:text-left">
+            <div class="text-xl sm:text-2xl font-extrabold text-ink">Боксы</div>
+            <div class="text-xs sm:text-sm text-zinc-500 mt-0.5">изолированный стационар</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-sm space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-ink">Если питомцу плохо прямо сейчас</h2>
+              <p class="text-sm text-zinc-600 mt-1">Не ждите утра — позвоните дежурному врачу, мы подготовим смотровую или бокс к вашему приезду.</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-accent-light text-accent flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="space-y-3 bg-surface p-4 rounded-2xl border border-zinc-200/70">
+            <div class="text-xs font-semibold text-zinc-500">Дежурный телефон клиники</div>
+            <a href="tel:+77785028061" class="block text-xl sm:text-2xl font-extrabold text-brand hover:text-brand-dark transition">
+              +7 (778) 502-80-61
+            </a>
+            <div class="text-sm text-zinc-600">
+              Алматы, Медеуский район, ул. Татибекова, 29
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-sm font-semibold text-ink">Что мы делаем при срочном обращении:</div>
+            <ul class="space-y-2 text-sm text-zinc-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand font-bold mt-0.5">—</span>
+                <span>Сразу осматриваем животное и оцениваем тяжесть состояния</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand font-bold mt-0.5">—</span>
+                <span>За 15 минут берём экспресс-тесты на инфекции, анализы крови и делаем УЗИ</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand font-bold mt-0.5">—</span>
+                <span>Ставим капельницу и переводим в тёплый индивидуальный бокс</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Инфекционный стационар -->
+  <section id="hospital" class="py-14 sm:py-20 bg-brand text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl space-y-3 mb-10 text-center sm:text-left mx-auto sm:mx-0">
+        <span class="inline-block px-3 py-1 rounded-lg bg-white/15 text-white text-xs font-semibold">
+          Специализация клиники
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Инфекционный стационар интенсивной терапии 24/7
+        </h2>
+        <p class="text-brand-light text-base sm:text-lg leading-relaxed">
+          Вирусные инфекции у кошек и собак (панлейкопения, парвовирусный энтерит, калицивироз, чума плотоядных) требуют круглосуточной инфузионной терапии и строгой изоляции. В нашем стационаре есть всё для выхаживания даже самых тяжёлых пациентов.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-ink">Индивидуальные боксы</h3>
+          <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+            Полная изоляция пациентов друг от друга, отдельная вентиляция и регулярная кварцевая дезинфекция после каждого животного.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-ink">Инфузоматы и грелки</h3>
+          <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+            Точная скорость введения растворов и препаратов, поддержание стабильной температуры тела у ослабленных животных и малышей.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-ink">Контроль врача 24/7</h3>
+          <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+            Круглосуточное наблюдение за пульсом, дыханием, температурой, аппетитом и динамикой контрольных анализов крови.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-ink">Фото и видео владельцам</h3>
+          <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+            Ежедневно отправляем в WhatsApp видео из бокса и подробно рассказываем, как прошла ночь и как питомец реагирует на лечение.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white text-ink rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="text-lg sm:text-xl font-bold">Когда нужно срочно везти питомца в клинику:</h3>
+          <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-zinc-700 pt-1">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+              <span>Многократная рвота или диарея (особенно с кровью)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+              <span>Отказ от еды и воды дольше суток, сильная вялость</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+              <span>Высокая температура или бледные дёсны</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+              <span>Травмы, падение с высоты или подозрение на отравление</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="openBookingModal('Уточнить наличие места в стационаре')" class="w-full lg:w-auto px-6 py-3.5 rounded-2xl bg-accent hover:bg-accent-dark text-white font-semibold text-sm sm:text-base transition shrink-0 cursor-pointer text-center">
+          Уточнить наличие свободного бокса
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отделения и услуги -->
+  <section id="services" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-center md:text-left">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+            Отделения и услуги клиники
+          </h2>
+          <p class="text-zinc-600 mt-2 max-w-xl mx-auto md:mx-0">
+            Выберите направление, чтобы посмотреть перечень процедур и записаться на удобное время.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center md:justify-end gap-2" id="service-filters">
+          <button type="button" data-filter="all" onclick="filterServices('all', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-brand text-white border border-brand">
+            Все отделения
+          </button>
+          <button type="button" data-filter="urgent" onclick="filterServices('urgent', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-white text-zinc-700 border border-zinc-200 hover:border-brand">
+            Экстренно 24/7
+          </button>
+          <button type="button" data-filter="diag" onclick="filterServices('diag', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-white text-zinc-700 border border-zinc-200 hover:border-brand">
+            Диагностика
+          </button>
+          <button type="button" data-filter="plan" onclick="filterServices('plan', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer bg-white text-zinc-700 border border-zinc-200 hover:border-brand">
+            Плановый приём
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+        <!-- Карточка 1 -->
+        <div data-category="urgent" class="service-card bg-white rounded-3xl p-6 border border-zinc-200/90 flex flex-col justify-between hover:border-brand/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-accent-light text-accent flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-accent-light text-accent text-xs font-semibold">Круглосуточно</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink">Инфекционный стационар</h3>
+            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+              Изолированные боксы, круглосуточное наблюдение врача, капельницы через инфузоматы и ежедневные видеоотчёты владельцам.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink">Сутки от 8 000 ₸</span>
+            <button onclick="openBookingModal('Инфекционный стационар')" class="text-sm font-semibold text-brand hover:text-brand-dark cursor-pointer">Записаться →</button>
+          </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div data-category="urgent" class="service-card bg-white rounded-3xl p-6 border border-zinc-200/90 flex flex-col justify-between hover:border-brand/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-brand-light text-brand flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-brand-light text-brand text-xs font-semibold">Дежурный врач</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink">Терапия и неотложная помощь</h3>
+            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+              Первичный осмотр, постановка диагноза, купирование боли, капельницы, инъекции и лечение острых и хронических заболеваний.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink">Приём от 4 000 ₸</span>
+            <button onclick="openBookingModal('Приём терапевта')" class="text-sm font-semibold text-brand hover:text-brand-dark cursor-pointer">Записаться →</button>
+          </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div data-category="diag" class="service-card bg-white rounded-3xl p-6 border border-zinc-200/90 flex flex-col justify-between hover:border-brand/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-brand-light text-brand flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-semibold">Результат за 15 мин</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink">УЗИ и экспресс-лаборатория</h3>
+            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+              УЗИ брюшной полости, общий и биохимический анализ крови, экспресс-тесты на опасные вирусные инфекции кошек и собак.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink">УЗИ от 5 000 ₸</span>
+            <button onclick="openBookingModal('УЗИ и анализы')" class="text-sm font-semibold text-brand hover:text-brand-dark cursor-pointer">Записаться →</button>
+          </div>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div data-category="urgent" class="service-card bg-white rounded-3xl p-6 border border-zinc-200/90 flex flex-col justify-between hover:border-brand/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-brand-light text-brand flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-semibold">Планово и экстренно</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink">Хирургия, кастрация, стерилизация</h3>
+            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+              Бережная стерилизация и кастрация с косметическим швом, обработка ран, удаление инородных тел и новообразований.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink">От 10 000 ₸</span>
+            <button onclick="openBookingModal('Хирургия / стерилизация')" class="text-sm font-semibold text-brand hover:text-brand-dark cursor-pointer">Записаться →</button>
+          </div>
+        </div>
+
+        <!-- Карточка 5 -->
+        <div data-category="plan" class="service-card bg-white rounded-3xl p-6 border border-zinc-200/90 flex flex-col justify-between hover:border-brand/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-brand-light text-brand flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-semibold">С оформлением паспорта</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink">Вакцинация и чипирование</h3>
+            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+              Прививки импортными и проверенными вакцинами, установка микрочипа, оформление международного ветеринарного паспорта.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink">От 5 500 ₸</span>
+            <button onclick="openBookingModal('Вакцинация / чипирование')" class="text-sm font-semibold text-brand hover:text-brand-dark cursor-pointer">Записаться →</button>
+          </div>
+        </div>
+
+        <!-- Карточка 6 -->
+        <div data-category="plan" class="service-card bg-white rounded-3xl p-6 border border-zinc-200/90 flex flex-col justify-between hover:border-brand/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-brand-light text-brand flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-semibold">Уход и гигиена</span>
+            </div>
+            <h3 class="text-xl font-bold text-ink">Стоматология и гигиена</h3>
+            <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+              Ультразвуковая чистка зубного камня, удаление молочных и больных зубов, стрижка когтей и санация ушных раковин.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-zinc-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink">От 2 000 ₸</span>
+            <button onclick="openBookingModal('Стоматология и гигиена')" class="text-sm font-semibold text-brand hover:text-brand-dark cursor-pointer">Записаться →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Истории пациентов из 2ГИС -->
+  <section id="stories" class="py-14 sm:py-20 bg-white border-y border-zinc-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-center md:text-left">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+            Истории спасения и отзывы владельцев
+          </h2>
+          <p class="text-zinc-600 mt-2 max-w-xl mx-auto md:mx-0">
+            Реальные истории наших пациентов из карточек и отзывов в 2ГИС Алматы.
+          </p>
+        </div>
+        <a href="https://2gis.kz/almaty/geo/70000001110010551" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-zinc-200 text-sm font-semibold text-ink hover:border-brand transition mx-auto md:mx-0">
+          <span>Все отзывы в 2ГИС (4.7 ★)</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-surface rounded-3xl p-6 border border-zinc-200/80 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-brand-light text-brand text-xs font-semibold">Инфекционный стационар</span>
+              <span class="text-amber-500 text-sm font-bold">★★★★★</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Выходили двух малышей — Сухарика и Зину</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              «Огромная благодарность врачам клиники! Привезли двух малышей в тяжёлом состоянии в инфекционный стационар. Ребята боролись за каждого, ставили капельницы, каждый день присылали видеоотчёты. Сухарик и Зина полностью поправились!»
+            </p>
+          </div>
+          <div class="pt-4 border-t border-zinc-200/70 text-xs text-zinc-500">
+            Владелец Сухарика и Зины, отзыв в 2ГИС
+          </div>
+        </article>
+
+        <article class="bg-surface rounded-3xl p-6 border border-zinc-200/80 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-brand-light text-brand text-xs font-semibold">Терапия и уход</span>
+              <span class="text-amber-500 text-sm font-bold">★★★★★</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Спасли нашу кошку Луну</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              «Отдельное спасибо доктору Дамели за чуткость и профессионализм. Когда наша кошка Луна заболела, нам сразу провели диагностику, ничего лишнего не назначали, всё объяснили простым языком. Сейчас Луна снова активная и здоровая.»
+            </p>
+          </div>
+          <div class="pt-4 border-t border-zinc-200/70 text-xs text-zinc-500">
+            Владелец кошки Луны, отзыв в 2ГИС
+          </div>
+        </article>
+
+        <article class="bg-surface rounded-3xl p-6 border border-zinc-200/80 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-accent-light text-accent text-xs font-semibold">Ночной приём 24/7</span>
+              <span class="text-amber-500 text-sm font-bold">★★★★★</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink">Приняли ночью с подобранным котёнком</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              «Нашли на улице совсем слабого котёнка поздно вечером, большинство клиник уже были закрыты. В Vet Clinic на Татибекова приняли сразу, согрели, взяли анализы и оставили в боксе под наблюдением. Очень душевное отношение к животным.»
+            </p>
+          </div>
+          <div class="pt-4 border-t border-zinc-200/70 text-xs text-zinc-500">
+            Посетитель клиники, отзыв в 2ГИС
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как подготовиться к визиту -->
+  <section class="py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-brand-light/70 rounded-3xl p-6 sm:p-10 border border-brand/15">
+        <div class="max-w-2xl mb-8 text-center sm:text-left mx-auto sm:mx-0">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Как подготовиться к поездке в клинику</h2>
+          <p class="text-zinc-600 mt-2 text-sm sm:text-base">Несколько простых правил, которые помогут врачу быстрее поставить точный диагноз.</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-5 border border-zinc-200/70">
+            <h3 class="font-bold text-ink">Переноска или поводок</h3>
+            <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">Кошек и мелких собак лучше везти в закрытой переноске — так питомец меньше нервничает и не контактирует с другими животными в холле.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-zinc-200/70">
+            <h3 class="font-bold text-ink">Не давайте лекарства сами</h3>
+            <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">Обезболивающие из человеческой аптечки часто токсичны для животных и смазывают картину болезни перед осмотром врача.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-zinc-200/70">
+            <h3 class="font-bold text-ink">Возьмите паспорт и выписки</h3>
+            <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">Если есть ветпаспорт с отметками о прививках или прошлые анализы, захватите их или сфотографируйте на телефон.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты и адрес -->
+  <section id="contacts" class="pb-16 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-3xl border border-zinc-200/90 overflow-hidden grid lg:grid-cols-12">
+        <div class="lg:col-span-6 p-6 sm:p-10 space-y-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Адрес и режим работы</h2>
+            <p class="text-zinc-600 mt-2">Мы находимся в Медеуском районе Алматы, удобный подъезд на машине и пешком от остановки.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-semibold text-zinc-400">Адрес клиники</div>
+              <div class="text-base sm:text-lg font-bold text-ink mt-0.5">г. Алматы, ул. Татибекова, 29</div>
+              <div class="text-sm text-zinc-500">Ориентир: остановка «Областная библиотека»</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-zinc-400">Режим работы</div>
+              <div class="text-base sm:text-lg font-bold text-brand mt-0.5">Круглосуточно, 24/7 без выходных и праздников</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-zinc-400">Телефон и WhatsApp</div>
+              <div class="flex flex-wrap items-center gap-4 mt-1">
+                <a href="tel:+77785028061" class="text-xl font-extrabold text-ink hover:text-brand transition">+7 (778) 502-80-61</a>
+                <a href="https://wa.me/77785028061" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">Открыть WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
+            <a href="https://2gis.kz/almaty/geo/70000001110010551" target="_blank" rel="noopener" class="w-full sm:w-auto text-center px-5 py-3 rounded-2xl bg-brand hover:bg-brand-dark text-white text-sm font-semibold transition">
+              Построить маршрут в 2ГИС
+            </a>
+            <button onclick="openBookingModal('Запись на приём')" class="w-full sm:w-auto text-center px-5 py-3 rounded-2xl bg-surface hover:bg-zinc-100 border border-zinc-300 text-ink text-sm font-semibold transition cursor-pointer">
+              Оставить заявку онлайн
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-brand-light/50 p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-zinc-200/80">
+          <div class="space-y-4">
+            <div class="inline-block px-3 py-1 rounded-lg bg-white text-brand text-xs font-semibold border border-brand/15">
+              Карточка организации в 2ГИС
+            </div>
+            <h3 class="text-xl font-bold text-ink">Vet Clinic — Ветеринарная клиника</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              Нажмите на кнопку ниже, чтобы открыть точную точку входа на карте 2ГИС, посмотреть фотографии боксов, схему проезда и актуальные отзывы жителей Алматы.
+            </p>
+          </div>
+
+          <div class="mt-8 bg-white rounded-2xl p-5 border border-zinc-200/80 space-y-4">
+            <div class="flex items-center justify-between text-sm gap-2">
+              <span class="text-zinc-500">Координаты района</span>
+              <span class="font-semibold text-ink text-right">Медеуский район, Алматы</span>
+            </div>
+            <div class="flex items-center justify-between text-sm gap-2">
+              <span class="text-zinc-500">Рейтинг по отзывам</span>
+              <span class="font-semibold text-ink">4.7 из 5.0</span>
+            </div>
+            <a href="https://2gis.kz/almaty/geo/70000001110010551" target="_blank" rel="noopener" class="block w-full text-center py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition">
+              Открыть карту 2ГИС ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="bg-zinc-900 text-zinc-400 py-10 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="text-white font-bold text-base">Vet Clinic</div>
+        <div class="mt-1">Алматы, ул. Татибекова, 29 — круглосуточная ветеринарная клиника и стационар</div>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="tel:+77785028061" class="text-white font-semibold hover:text-brand-light transition">+7 (778) 502-80-61</a>
+        <a href="https://2gis.kz/almaty/geo/70000001110010551" target="_blank" rel="noopener" class="hover:text-white transition">2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Мобильная нижняя панель быстрого доступа -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-zinc-200 p-2.5 grid grid-cols-3 gap-2">
+    <a href="tel:+77785028061" class="py-2.5 px-2 rounded-xl bg-zinc-900 text-white text-xs font-semibold text-center">
+      Позвонить 24/7
+    </a>
+    <a href="https://wa.me/77785028061" target="_blank" rel="noopener" class="py-2.5 px-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold text-center">
+      WhatsApp
+    </a>
+    <button onclick="openBookingModal('Запись / срочный вызов')" class="py-2.5 px-2 rounded-xl bg-accent text-white text-xs font-semibold text-center cursor-pointer">
+      Запись / Вызов
+    </button>
+  </div>
+
+  <!-- Модальное окно записи -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-xl relative">
+      <button onclick="closeBookingModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600 cursor-pointer">
+        ✕
+      </button>
+
+      <h3 class="text-xl font-extrabold text-ink">Запись в Vet Clinic</h3>
+      <p class="text-sm text-zinc-500 mt-1">Заполните короткую форму — заявка сразу откроется в WhatsApp дежурного администратора.</p>
+
+      <form onsubmit="submitBooking(event)" class="space-y-4 mt-5">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Направление или услуга</label>
+          <input id="booking-service" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-brand" value="Приём врача">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Кто питомец</label>
+            <select id="booking-pet" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white focus:outline-none focus:border-brand">
+              <option value="Кошка / котёнок">Кошка / котёнок</option>
+              <option value="Собака / щенок">Собака / щенок</option>
+              <option value="Другой питомец">Другой питомец</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Срочность</label>
+            <select id="booking-urgency" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white focus:outline-none focus:border-brand">
+              <option value="Едем прямо сейчас">Едем сейчас</option>
+              <option value="Сегодня">Сегодня</option>
+              <option value="Планово">Планово</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Ваше имя и телефон</label>
+          <input id="booking-contact" type="text" required placeholder="Например: Алия, +7 701 000 00 00" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-brand">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Коротко о симптомах (необязательно)</label>
+          <textarea id="booking-notes" rows="2" placeholder="Температура, вялость, вакцинация..." class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-brand"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand hover:bg-brand-dark text-white font-semibold text-sm transition cursor-pointer">
+          Отправить заявку в WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function filterServices(category, btn) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(b => {
+        b.classList.remove('bg-brand', 'text-white', 'border-brand');
+        b.classList.add('bg-white', 'text-zinc-700', 'border-zinc-200');
+      });
+      btn.classList.remove('bg-white', 'text-zinc-700', 'border-zinc-200');
+      btn.classList.add('bg-brand', 'text-white', 'border-brand');
+
+      const cards = document.querySelectorAll('.service-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openBookingModal(serviceName) {
+      const modal = document.getElementById('booking-modal');
+      const serviceInput = document.getElementById('booking-service');
+      if (serviceName) {
+        serviceInput.value = serviceName;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const service = document.getElementById('booking-service').value;
+      const pet = document.getElementById('booking-pet').value;
+      const urgency = document.getElementById('booking-urgency').value;
+      const contact = document.getElementById('booking-contact').value;
+      const notes = document.getElementById('booking-notes').value;
+
+      let text = `Здравствуйте! Заявка с сайта Vet Clinic:\n`;
+      text += `Услуга: ${service}\n`;
+      text += `Питомец: ${pet}\n`;
+      text += `Когда: ${urgency}\n`;
+      text += `Контакт: ${contact}`;
+      if (notes.trim()) {
+        text += `\nКомментарий: ${notes.trim()}`;
+      }
+
+      const url = `https://wa.me/77785028061?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+      closeBookingModal();
+    }
+
+    document.getElementById('booking-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeBookingModal();
+      }
+    });
+  </script>
+</body>
+</html>
